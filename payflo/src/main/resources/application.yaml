@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: payflo
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payflo}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:123}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
