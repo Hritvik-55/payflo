@@ -2,11 +2,17 @@ package com.payflo.payflo.merchant.entity;
 
 import com.payflo.payflo.common.enums.UserRole;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "app_user")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AppUser {
     
     @Id

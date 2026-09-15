@@ -1,7 +1,12 @@
 package com.payflo.payflo.common.entity;
 
 import jakarta.persistence.Embeddable;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+
 @Embeddable
+@Getter
+@EqualsAndHashCode
 public class Money {
     private int amountUnits;
     private String currency;

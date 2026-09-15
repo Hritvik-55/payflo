@@ -2,12 +2,18 @@ package com.payflo.payflo.merchant.entity;
 
 import com.payflo.payflo.common.enums.Environment;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "api_key")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class ApiKey {
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
@@ -18,11 +24,14 @@ public class ApiKey {
     private Merchant merchant;
     @Column(nullable = false, length = 50, unique = true)
     private String keyId;
+    @Column(length = 200)
+    private String previousKeySecretHash;
     @Column(nullable = false, length = 200)
     private String keySecretHash;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Environment environment; // "sandbox" or "production"
+    @Builder.Default
     @Column(nullable = false)
     private boolean enabled = true;
     private LocalDateTime lastUsedAt;

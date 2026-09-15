@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/payflo.iml" filepath="$PROJECT_DIR$/.idea/payflo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/payflo/payflo.iml" filepath="$PROJECT_DIR$/payflo/payflo.iml" />
     </modules>
   </component>
 </project>

@@ -3,6 +3,7 @@ package com.payflo.payflo.payment.entity;
 import com.payflo.payflo.common.entity.Money;
 import com.payflo.payflo.common.enums.RefundStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 
 import java.time.LocalDateTime;
@@ -11,6 +12,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "refunds")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Refund {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

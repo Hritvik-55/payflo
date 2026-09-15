@@ -3,6 +3,7 @@ package com.payflo.payflo.payment.entity;
 import com.payflo.payflo.common.entity.Money;
 import com.payflo.payflo.common.enums.OrderStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -13,6 +14,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "order_record")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class OrderRecord {
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
@@ -26,10 +32,13 @@ public class OrderRecord {
     @Column(nullable = false, length = 20)
     private OrderStatus orderStatus;
     @Column(nullable = false)
+    @Builder.Default
     private Integer attempts = 0;
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> notes;
     @Column(nullable = false, name = "expires_at")
     private LocalDateTime expiresAt;
+    @Column(length = 100)
+    private String receipt;
 }
