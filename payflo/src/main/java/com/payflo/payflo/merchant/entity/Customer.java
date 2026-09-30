@@ -1,13 +1,18 @@
 package com.payflo.payflo.merchant.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "customer")
-public class Customer {
+@Table(name = "customer",
+        indexes = {
+                @Index(name = "idx_customer_merchant_id", columnList = "merchant_id"),
+                @Index(name = "idx_customer_email", columnList = "email"),
+        })
+public class Customer extends BaseEntity {
     
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)

@@ -1,5 +1,6 @@
 package com.payflo.payflo.operations.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 
@@ -9,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "dlq_event")
-public class DlqEvent {
+public class DlqEvent extends BaseEntity {
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
     private UUID id;

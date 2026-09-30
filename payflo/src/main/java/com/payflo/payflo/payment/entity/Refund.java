@@ -1,5 +1,6 @@
 package com.payflo.payflo.payment.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import com.payflo.payflo.common.entity.Money;
 import com.payflo.payflo.common.enums.RefundStatus;
 import jakarta.persistence.*;
@@ -11,13 +12,16 @@ import java.util.Map;
 import java.util.UUID;
 
 @Entity
-@Table(name = "refunds")
+@Table(name = "refunds", indexes = {
+        @Index(name = "idx_refunds_payment_id", columnList = "payment_id"),
+        @Index(name = "idx_refunds_merchant_id", columnList = "merchant_id"),
+})
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class Refund {
+public class Refund extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

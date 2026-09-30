@@ -1,12 +1,21 @@
 package com.payflo.payflo.merchant.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
 @Entity
-@Table(name = "merchant_webhook_config")
-public class MerchantWebhookConfig {
+@Table(name = "merchant_webhook_config", indexes = {
+        @Index(name = "idx_merchant_webhook_config_merchant_id", columnList = "merchant_id, enabled")
+})
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class MerchantWebhookConfig extends BaseEntity {
     
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

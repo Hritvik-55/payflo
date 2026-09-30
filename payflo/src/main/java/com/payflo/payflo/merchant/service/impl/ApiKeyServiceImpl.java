@@ -7,6 +7,7 @@ import com.payflo.payflo.merchant.dto.response.ApiKeyCreatedResponse;
 import com.payflo.payflo.merchant.dto.response.ApiKeyResponse;
 import com.payflo.payflo.merchant.entity.ApiKey;
 import com.payflo.payflo.merchant.entity.Merchant;
+import com.payflo.payflo.merchant.mapper.ApiKeyMapper;
 import com.payflo.payflo.merchant.repository.ApiKeyRepository;
 import com.payflo.payflo.merchant.repository.MerchantRespository;
 import com.payflo.payflo.merchant.service.ApiKeyService;
@@ -34,6 +35,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
 
     private final ApiKeyRepository apiKeyRepository;
     private final MerchantRespository merchantRespository;
+    private final ApiKeyMapper apiKeyMapper;
 
     @Override
     @Transactional
@@ -42,12 +44,12 @@ public class ApiKeyServiceImpl implements ApiKeyService {
                 .orElseThrow(() -> new ResourceNotFoundException("Merchant", merchantId));
 
         String keyId = "pfl_" + apiKeyRequest.getEnvironment().name().toLowerCase() + "_" + RandomizerUtil.randomBase64String(24);
-        String keySecret = RandomizerUtil.randomBase64String(48);
+        String rawSecret = RandomizerUtil.randomBase64String(48);
 
         ApiKey apiKey = ApiKey.builder()
                 .merchant(merchant)
                 .keyId(keyId)
-                .keySecretHash(sha256Hex(keySecret)) // TODO : Encode with BCrypt instead of SHA-256 for better security
+                .keySecretHash(sha256Hex(rawSecret)) // TODO : Encode with BCrypt instead of SHA-256 for better security
                 .environment(apiKeyRequest.getEnvironment())
                 .build();
         apiKey = apiKeyRepository.save(apiKey);
@@ -55,24 +57,14 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         return new ApiKeyCreatedResponse(
                 apiKey.getId(),
                 apiKey.getKeyId(),
-                keySecret,
+                rawSecret,
                 apiKey.getEnvironment().name()
         );
     }
     
     @Override
     public List<ApiKeyResponse> getApiKeys(UUID merchantId) {
-        return apiKeyRepository.findByMerchant_Id(merchantId).stream()
-                .map(apiKey -> new ApiKeyResponse(
-                        apiKey.getId(),
-                        apiKey.getKeyId(),
-                        apiKey.getEnvironment(),
-                        apiKey.isEnabled(),
-                        null,
-                        apiKey.getLastUsedAt()
-                        
-                ))
-                .toList();
+        return apiKeyMapper.toResponseList(apiKeyRepository.findByMerchant_Id(merchantId));
     }
     
     @Override
@@ -90,6 +82,10 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         ApiKey apiKey = apiKeyRepository.findById(apiKeyId)
                 .filter(key -> key.getMerchant().getId().equals(merchantId))
                 .orElseThrow(() -> new ResourceNotFoundException("ApiKey", apiKeyId));
+        
+        if(!apiKey.isEnabled()) {
+            throw new IllegalStateException("Cannot rotate disabled API key");
+        }
 
         String newRawSecret = RandomizerUtil.randomBase64String(48); // TODO : Encode with BCrypt instead of SHA-256 for better security
         apiKey.setPreviousKeySecretHash(apiKey.getKeySecretHash());

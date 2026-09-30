@@ -1,5 +1,6 @@
 package com.payflo.payflo.merchant.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import com.payflo.payflo.common.enums.BusinessType;
 import com.payflo.payflo.common.enums.MerchantStatus;
 import jakarta.persistence.*;
@@ -13,7 +14,10 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Merchant {
+@Table(name = "merchant", indexes = {
+        @Index(name = "idx_merchant_status", columnList = "merchantStatus")
+})
+public class Merchant extends BaseEntity {
     @Id
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
     private UUID id;

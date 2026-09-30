@@ -1,12 +1,12 @@
 package com.payflo.payflo.payment.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import com.payflo.payflo.common.entity.Money;
 import com.payflo.payflo.common.enums.PaymentMethod;
 import com.payflo.payflo.common.enums.PaymentStatus;
 import com.payflo.payflo.merchant.entity.Merchant;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -15,10 +15,16 @@ import java.util.Map;
 import java.util.UUID;
 
 @Entity
-@Table(name = "payment")
+@Table(name = "payment", indexes = {
+        @Index(name = "idx_payment_order_id", columnList = "order_id"),
+        @Index(name = "idx_payment_merchant_id", columnList = "merchant_id"),
+})
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Payment {
+@Builder
+public class Payment extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
@@ -42,6 +48,8 @@ public class Payment {
     private Map<String, Object> methodDetails;
     @Column(length = 100)
     private String bankReference;
+    @Column(length = 100)
+    private String processorReference;
     @Column(length = 100)
     private String errorCode;
     @Column(length = 500)

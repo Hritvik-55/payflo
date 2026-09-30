@@ -1,10 +1,11 @@
 package com.payflo.payflo.operations.entity;
 
+import com.payflo.payflo.common.entity.BaseEntity;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "settlement_payment")
-public class SettlementPayment {
+public class SettlementPayment extends BaseEntity{
     @EmbeddedId
     private SettlementPaymentId id;
     
