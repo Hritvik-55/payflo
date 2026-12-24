@@ -19,6 +19,6 @@ public class NetBankingPaymentProcessor implements PaymentProcessor {
         
         String redirectRef = "https://REDIRECT_BANK.com/" + procesorRef;
         
-        return new  PaymentProcessorResponse.Success(procesorRef, redirectRef);
+        return new  PaymentProcessorResponse.Pending(procesorRef);
     }
 }

@@ -1,12 +1,19 @@
 package com.payflo.payflo.vault.entity;
 
+import com.payflo.payflo.common.enums.CardBrand;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "vault_card")
+@Builder
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class VaultCard {
     
     @Id
@@ -21,7 +28,7 @@ public class VaultCard {
     @Column(nullable = false, length = 100)
     private byte[] encryptedDek;
     @Column(nullable = false, length = 50)
-    private String brand;
+    private CardBrand brand;
     @Column(nullable = false, length = 20)
     private String expiryMonth;
     @Column(nullable = false, length = 4)

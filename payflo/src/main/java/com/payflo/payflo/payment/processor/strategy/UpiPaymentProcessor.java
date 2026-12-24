@@ -19,10 +19,7 @@ public class UpiPaymentProcessor implements PaymentProcessor {
         }
         
         String procesorRef = "UPI_PROCESSOR_" + RandomizerUtil.randomBase64String(16);
-        
-        String bankRef = "BANK_REF" + RandomizerUtil.randomBase64String(16);
-        
-        return new  PaymentProcessorResponse.Success(procesorRef, bankRef);
+        return new  PaymentProcessorResponse.Pending(procesorRef);
     }
     
 }

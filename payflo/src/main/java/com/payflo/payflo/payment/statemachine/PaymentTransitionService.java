@@ -18,12 +18,13 @@ public class PaymentTransitionService {
     private final PaymentStateMachine paymentStateMachine;
     
     public PaymentStatus apply(Payment payment, PaymentEvent paymentEvent) {
-        
-        PaymentStatus next = paymentStateMachine.transition(payment.getStatus(), paymentEvent);
+
+        PaymentStatus previous = payment.getStatus();
+        PaymentStatus next = paymentStateMachine.transition(previous, paymentEvent);
         payment.setStatus(next);
         PaymentTransitionLog log = PaymentTransitionLog.builder()
                 .payment(payment)
-                .fromStatus(payment.getStatus())
+                .fromStatus(previous)
                 .event(paymentEvent)
                 .toStatus(next)
                 .actor("SYSTEM") // TODO: fetch merchant context to identify
